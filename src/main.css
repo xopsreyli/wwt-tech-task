@@ -1,2 +1,12 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+
+@layer base {
+    body {
+        @apply text-[#31393C];
+    }
+
+    dialog {
+        color: inherit;
+    }
+}

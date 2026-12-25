@@ -1,4 +1,6 @@
-import { ComponentProps, useEffect, useRef } from 'react'
+import { ComponentProps, SyntheticEvent, useEffect, useRef } from 'react'
+
+import { CloseBtn } from './CloseBtn'
 
 type Props = ComponentProps<'dialog'> & {
 	isOpen: boolean
@@ -29,16 +31,23 @@ export const Modal = ({
 		}
 	}, [isOpen])
 
+	const handleClose = (e: SyntheticEvent<HTMLDialogElement>) => {
+		if (e.target === e.currentTarget) {
+			onClose()
+		}
+	}
+
 	return (
 		<dialog
 			ref={dialogRef}
 			className={
-				'w-auto inset-20 rounded-2xl p-8 backdrop:bg-[#1b1b1b]/30 backdrop:backdrop-blur-md'
+				'w-auto max-h-[calc(100dvh-160px)] inset-20 rounded-2xl p-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden backdrop:bg-[#1b1b1b]/30 backdrop:backdrop-blur-md'
 			}
 			{...{ closedby }}
-			onClose={onClose}
+			onClose={handleClose}
 			{...props}
 		>
+			<CloseBtn onClick={onClose} />
 			{children}
 		</dialog>
 	)

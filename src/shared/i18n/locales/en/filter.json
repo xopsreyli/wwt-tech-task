@@ -1,1 +1,11 @@
-{}
+{
+	"loading": "Loading...",
+	"title": "Filter",
+	"apply": "Apply",
+	"clearAll": "Clear all parameters",
+	"confirmation": {
+		"title": "Do you want to apply new filter",
+		"useOld": "Use old filter",
+		"apply": "Apply new filter"
+	}
+}
