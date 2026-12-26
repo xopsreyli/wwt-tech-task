@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 import { Modal } from '@/shared/ui/Modal'
 
@@ -12,6 +12,8 @@ type Props = {
 
 export const FilterModal = ({ isOpen, onClose }: Props) => {
 	const [isConfirmationOpen, setIsConfirmationOpen] = useState(false)
+	const filterTitleId = useId()
+	const confirmationTitleId = useId()
 
 	const handleConfirmationOpen = () => setIsConfirmationOpen(true)
 	const handleConfirmationClose = () => setIsConfirmationOpen(false)
@@ -24,14 +26,22 @@ export const FilterModal = ({ isOpen, onClose }: Props) => {
 		<Modal
 			isOpen={isOpen}
 			onClose={onClose}
+			aria-labelledby={filterTitleId}
 		>
-			<FilterForm onApply={handleConfirmationOpen}></FilterForm>
+			<FilterForm
+				titleId={filterTitleId}
+				onApply={handleConfirmationOpen}
+			></FilterForm>
 
 			<Modal
 				isOpen={isConfirmationOpen}
 				onClose={handleConfirmationClose}
+				aria-labelledby={confirmationTitleId}
 			>
-				<FilterConfirmation onConfirm={onConfirm}></FilterConfirmation>
+				<FilterConfirmation
+					titleId={confirmationTitleId}
+					onConfirm={onConfirm}
+				></FilterConfirmation>
 			</Modal>
 		</Modal>
 	)

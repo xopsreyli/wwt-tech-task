@@ -30,7 +30,7 @@ export const FilterGroup = ({ filterItem }: Props) => {
 	}
 
 	return (
-		<fieldset>
+		<fieldset aria-description={filterItem.description}>
 			<legend className={'w-full float-left text-2xl font-medium mb-6'}>
 				{filterItem.name}
 			</legend>
@@ -43,6 +43,7 @@ export const FilterGroup = ({ filterItem }: Props) => {
 							name={filterItem.id}
 							value={option.id}
 							checked={isChecked(filterItem.id, option.id)}
+							aria-description={option.description}
 							onChange={handleCheckBoxChange}
 						></CheckBox>
 					</li>

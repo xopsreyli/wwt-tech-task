@@ -8,10 +8,11 @@ import { useFilterData } from '../../api/useFilterData'
 import { FilterGroup } from './FilterGroup'
 
 type Props = {
+	titleId: string
 	onApply: () => void
 }
 
-export const FilterForm = ({ onApply }: Props) => {
+export const FilterForm = ({ titleId, onApply }: Props) => {
 	const { t: tFilter } = useTranslation('filter')
 	const { t: tNotFound } = useTranslation('not-found')
 	const { isPending, error, data: filterData } = useFilterData()
@@ -32,7 +33,7 @@ export const FilterForm = ({ onApply }: Props) => {
 			}
 		>
 			<header className={'px-8'}>
-				<FormTitle>{tFilter('title')}</FormTitle>
+				<FormTitle id={titleId}>{tFilter('title')}</FormTitle>
 			</header>
 			{filterData.map(filterItem => (
 				<FilterGroup
@@ -44,6 +45,7 @@ export const FilterForm = ({ onApply }: Props) => {
 				<Button
 					type={'button'}
 					className={'col-start-2 w-46'}
+					aria-haspopup={'dialog'}
 					onClick={onApply}
 				>
 					{tFilter('apply')}

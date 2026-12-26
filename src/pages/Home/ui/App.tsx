@@ -27,6 +27,7 @@ export const App = () => {
 				type={'button'}
 				variant={'primary'}
 				className={'w-40'}
+				aria-haspopup={'dialog'}
 				onClick={handleOpenFilter}
 			>
 				{t('openFilter')}
