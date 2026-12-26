@@ -14,8 +14,11 @@ export const FilterModal = ({ isOpen, onClose }: Props) => {
 	const [isConfirmationOpen, setIsConfirmationOpen] = useState(false)
 
 	const handleConfirmationOpen = () => setIsConfirmationOpen(true)
-
 	const handleConfirmationClose = () => setIsConfirmationOpen(false)
+	const onConfirm = () => {
+		handleConfirmationClose()
+		onClose()
+	}
 
 	return (
 		<Modal
@@ -28,7 +31,7 @@ export const FilterModal = ({ isOpen, onClose }: Props) => {
 				isOpen={isConfirmationOpen}
 				onClose={handleConfirmationClose}
 			>
-				<FilterConfirmation></FilterConfirmation>
+				<FilterConfirmation onConfirm={onConfirm}></FilterConfirmation>
 			</Modal>
 		</Modal>
 	)

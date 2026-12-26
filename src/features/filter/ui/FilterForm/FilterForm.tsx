@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
+import { useFilterStore } from '@/features/filter/model/useFilterStore.ts'
 import { Button } from '@/shared/ui/Button'
 import { FormTitle } from '@/shared/ui/FormTitle'
 
@@ -14,6 +15,7 @@ export const FilterForm = ({ onApply }: Props) => {
 	const { t: tFilter } = useTranslation('filter')
 	const { t: tNotFound } = useTranslation('not-found')
 	const { isPending, error, data: filterData } = useFilterData()
+	const { clearTemp } = useFilterStore()
 
 	if (isPending) {
 		return <p className={'text-center'}>{tFilter('loading')}</p>
@@ -50,6 +52,7 @@ export const FilterForm = ({ onApply }: Props) => {
 					type={'button'}
 					className={'col-start-3 justify-self-end'}
 					variant={'tertiary'}
+					onClick={clearTemp}
 				>
 					{tFilter('clearAll')}
 				</Button>
